@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Mate</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      margin: 0 0 10px;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 16px;
+      color: #555555;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cccccc;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #111111;
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-black {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+    }
+
+    .question-box {
+      border: 1px solid #111111;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      min-height: 140px;
+    }
+
+    .question-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #666666;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      border: 1px solid #dddddd;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .info-card .title {
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 8px;
+    }
+
+    .info-card .value {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .status-box {
+      border: 1px solid #dddddd;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444444;
+      background: #fafafa;
+    }
+
+    .result-box {
+      border: 1px solid #dddddd;
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 220px;
+      background: #fafafa;
+    }
+
+    .result-box h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    .feedback-item {
+      border: 1px solid #dddddd;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .answer-section {
+      margin-top: 20px;
+    }
+
+    .small-text {
+      font-size: 13px;
+      color: #666666;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+      }
+
+      .question-text {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Interview Mate</h1>
+      <p>직무와 면접 유형을 선택한 뒤, 질문에 음성으로 답하고 답변을 분석해 보세요.</p>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <h2>면접 설정</h2>
+
+        <label for="jobSelect">직무 선택</label>
+        <select id="jobSelect">
+          <option value="management">경영/기획</option>
+          <option value="marketing">마케팅</option>
+          <option value="developer">개발</option>
+        </select>
+
+        <label for="typeSelect">면접 유형 선택</label>
+        <select id="typeSelect">
+          <option value="personality">인성 면접</option>
+          <option value="job">직무 면접</option>
+        </select>
+
+        <label for="timeSelect">질문당 이상적인 시간 선택</label>
+        <select id="timeSelect">
+          <option value="30">30초</option>
+          <option value="60">1분</option>
+          <option value="120">2분</option>
+          <option value="180">3분</option>
+          <option value="240">4분</option>
+          <option value="300">5분</option>
+        </select>
+
+        <button class="btn-black" id="startInterviewBtn">시작</button>
+        <button class="btn-white" id="endAnswerBtn">답변 종료</button>
+        <button class="btn-white" id="nextQuestionBtn">다음 질문</button>
+        <button class="btn-white" id="clearBtn">초기화</button>
+
+        <div class="small-text">
+          시작 버튼을 누르면 질문이 표시되고 타이머가 시작됩니다. 답변 종료를 누르면 기록된 답변을 분석합니다.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="question-box">
+          <div class="question-label">현재 질문</div>
+          <div class="question-text" id="questionText">아직 시작 전입니다. 왼쪽에서 설정을 고른 뒤 시작 버튼을 눌러 주세요.</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-card">
+            <div class="title">선택 시간</div>
+            <div class="value" id="selectedTimeText">30초</div>
+          </div>
+          <div class="info-card">
+            <div class="title">경과 시간</div>
+            <div class="value" id="elapsedTime">00:00</div>
+          </div>
+          <div class="info-card">
+            <div class="title">상태</div>
+            <div class="value" id="interviewState">대기</div>
+          </div>
+        </div>
+
+        <div class="status-box" id="statusBox">
+          준비되었습니다. 시작 버튼을 누르면 질문이 나오고 시간이 측정됩니다.
+        </div>
+
+        <div class="answer-section">
+          <label for="answerBox">기록된 답변</label>
+          <textarea id="answerBox" placeholder="음성 인식 결과가 여기에 기록됩니다. 필요하면 직접 수정할 수 있습니다."></textarea>
+        </div>
+
+        <div class="result-box">
+          <h3>분석 결과</h3>
+          <div id="feedbackArea">아직 분석 전입니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questionSet = {
+      management: {
+        personality: [
+          "팀원과 의견이 충돌했을 때 어떻게 해결했는지 말씀해 주세요.",
+          "본인의 강점과 약점을 각각 하나씩 말씀해 주세요.",
+          "협업 과정에서 가장 중요하다고 생각하는 태도는 무엇인가요?",
+          "실패 경험이 있다면 그것을 어떻게 극복했는지 설명해 주세요."
+        ],
+        job: [
+          "경영/기획 직무에 지원한 이유를 말씀해 주세요.",
+          "기획안을 만들 때 가장 중요하게 생각하는 기준은 무엇인가요?",
+          "우선순위를 정해 문제를 해결한 경험을 말씀해 주세요.",
+          "좋은 기획자의 자질은 무엇이라고 생각하나요?"
+        ]
+      },
+      marketing: {
+        personality: [
+          "주변 사람들과 협업할 때 본인이 맡는 역할은 주로 무엇인가요?",
+          "압박감이 큰 상황에서 자신을 어떻게 관리하는 편인가요?",
+          "실수한 경험이 있다면 어떻게 대응했는지 말씀해 주세요.",
+          "새로운 환경에 적응했던 경험을 말씀해 주세요."
+        ],
+        job: [
+          "마케팅 직무에 지원한 이유를 말씀해 주세요.",
+          "좋은 마케팅이란 무엇이라고 생각하나요?",
+          "타깃 고객을 설정할 때 중요한 기준은 무엇인가요?",
+          "성과가 좋지 않은 캠페인을 어떻게 개선할 것인지 말씀해 주세요."
+        ]
+      },
+      developer: {
+        personality: [
+          "협업 중 의사소통이 잘 되지 않았던 경험이 있다면 말씀해 주세요.",
+          "어려운 문제를 끝까지 해결했던 경험을 설명해 주세요.",
+          "본인이 스트레스를 관리하는 방식은 무엇인가요?",
+          "계속 배우는 태도가 왜 중요하다고 생각하나요?"
+        ],
+        job: [
+          "개발 직무에 지원한 이유를 말씀해 주세요.",
+          "디버깅 경험 중 기억에 남는 사례를 말씀해 주세요.",
+          "좋은 개발자에게 필요한 역량은 무엇이라고 생각하나요?",
+          "기술을 새롭게 익혀 적용했던 경험을 말씀해 주세요."
+        ]
+      }
+    };
+
+    const jobSelect = document.getElementById("jobSelect");
+    const typeSelect = document.getElementById("typeSelect");
+    const timeSelect = document.getElementById("timeSelect");
+    const questionText = document.getElementById("questionText");
+    const selectedTimeText = document.getElementById("selectedTimeText");
+    const elapsedTime = document.getElementById("elapsedTime");
+    const interviewState = document.getElementById("interviewState");
+    const statusBox = document.getElementById("statusBox");
+    const answerBox = document.getElementById("answerBox");
+    const feedbackArea = document.getElementById("feedbackArea");
+
+    const startInterviewBtn = document.getElementById("startInterviewBtn");
+    const endAnswerBtn = document.getElementById("endAnswerBtn");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    let recognition = null;
+    let timer = null;
+    let secondsElapsed = 0;
+    let isRunning = false;
+    let currentQuestion = "";
+
+    function formatTime(seconds) {
+      const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const sec = String(seconds % 60).padStart(2, "0");
+      return `${min}:${sec}`;
+    }
+
+    function updateSelectedTimeText() {
+      const value = Number(timeSelect.value);
+      if (value === 30) selectedTimeText.textContent = "30초";
+      else selectedTimeText.textContent = `${value / 60}분`;
+    }
+
+    function getRandomQuestion() {
+      const job = jobSelect.value;
+      const type = typeSelect.value;
+      const questions = questionSet[job][type];
+      return questions[Math.floor(Math.random() * questions.length)];
+    }
+
+    function setStatus(message) {
+      statusBox.textContent = message;
+    }
+
+    function initRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        setStatus("이 브라우저에서는 음성 인식이 지원되지 않습니다. Chrome 또는 Edge에서 실행해 주세요.");
+        return null;
+      }
+
+      const recog = new SpeechRecognition();
+      recog.lang = "ko-KR";
+      recog.continuous = true;
+      recog.interimResults = true;
+
+      let finalTranscript = "";
+
+      recog.onstart = () => {
+        setStatus("답변을 기록하는 중입니다.");
+        interviewState.textContent = "진행 중";
+      };
+
+      recog.onresult = (event) => {
+        let interimTranscript = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript + " ";
+          } else {
+            interimTranscript += transcript;
+          }
+        }
+
+        answerBox.value = (finalTranscript + interimTranscript).trim();
+      };
+
+      recog.onerror = (event) => {
+        setStatus("음성 인식 중 오류가 발생했습니다: " + event.error);
+      };
+
+      recog.onend = () => {
+        if (isRunning) {
+          setStatus("답변 기록이 종료되었습니다.");
+          interviewState.textContent = "종료";
+        }
+      };
+
+      recog.resetTranscript = () => {
+        finalTranscript = "";
+      };
+
+      return recog;
+    }
+
+    function startTimer() {
+      stopTimer();
+      secondsElapsed = 0;
+      elapsedTime.textContent = formatTime(secondsElapsed);
+
+      timer = setInterval(() => {
+        secondsElapsed++;
+        elapsedTime.textContent = formatTime(secondsElapsed);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function startInterview() {
+      updateSelectedTimeText();
+
+      currentQuestion = getRandomQuestion();
+      questionText.textContent = currentQuestion;
+      answerBox.value = "";
+      feedbackArea.innerHTML = "아직 분석 전입니다.";
+
+      if (!recognition) {
+        recognition = initRecognition();
+      }
+
+      if (!recognition) return;
+
+      recognition.resetTranscript();
+
+      startTimer();
+      isRunning = true;
+      interviewState.textContent = "진행 중";
+      setStatus("질문이 시작되었습니다. 답변을 말씀해 주세요.");
+
+      try {
+        recognition.start();
+      } catch (e) {
+        setStatus("이미 음성 인식이 실행 중일 수 있습니다. 잠시 후 다시 시도해 주세요.");
+      }
+    }
+
+    function analyzeAnswer() {
+      const text = answerBox.value.trim();
+      const idealTime = Number(timeSelect.value);
+      const actualTime = secondsElapsed;
+
+      if (!text) {
+        feedbackArea.innerHTML = `<div class="feedback-item">기록된 답변이 없습니다. 먼저 답변을 진행해 주세요.</div>`;
+        return;
+      }
+
+      const feedbacks = [];
+
+      if (actualTime < idealTime * 0.6) {
+        feedbacks.push("답변 시간이 이상적인 시간보다 짧습니다. 근거나 사례를 조금 더 덧붙이면 더 설득력 있는 답변이 됩니다.");
+      } else if (actualTime <= idealTime * 1.2) {
+        feedbacks.push("답변 길이가 대체로 적절합니다. 면접에서 무난하게 전달될 수 있는 분량입니다.");
+      } else {
+        feedbacks.push("답변 시간이 다소 긴 편입니다. 핵심 문장을 먼저 제시하고 사례를 짧게 정리하면 더 좋습니다.");
+      }
+
+      const wordCount = text.split(/\s+/).filter(Boolean).length;
+
+      if (wordCount < 20) {
+        feedbacks.push("답변 내용이 짧은 편입니다. 자신의 경험이나 근거를 조금 더 구체적으로 설명해 보세요.");
+      } else if (wordCount < 60) {
+        feedbacks.push("답변 분량은 비교적 적절합니다.");
+      } else {
+        feedbacks.push("답변 내용이 많은 편입니다. 문장을 더 간결하게 정리하면 전달력이 좋아집니다.");
+      }
+
+      const hasExample = text.includes("경험") || text.includes("사례") || text.includes("프로젝트") || text.includes("당시") || /\d/.test(text);
+      if (hasExample) {
+        feedbacks.push("구체적인 사례나 근거가 포함되어 있어 답변의 신뢰도가 높아질 수 있습니다.");
+      } else {
+        feedbacks.push("구체적인 경험이나 사례가 더해지면 훨씬 좋은 답변이 됩니다.");
+      }
+
+      const hasConclusion = text.includes("그래서") || text.includes("결과") || text.includes("배웠") || text.includes("느꼈");
+      if (hasConclusion) {
+        feedbacks.push("답변의 마무리까지 어느 정도 갖추고 있습니다.");
+      } else {
+        feedbacks.push("마지막에 배운 점이나 직무와의 연결을 덧붙이면 더 완성도 있는 답변이 됩니다.");
+      }
+
+      feedbackArea.innerHTML = feedbacks.map(item => `<div class="feedback-item">${item}</div>`).join("");
+    }
+
+    function endAnswer() {
+      if (recognition) {
+        recognition.stop();
+      }
+      stopTimer();
+      isRunning = false;
+      interviewState.textContent = "종료";
+      setStatus("답변이 종료되었습니다. 분석 결과를 확인해 주세요.");
+      analyzeAnswer();
+    }
+
+    function nextQuestion() {
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+      }
+      stopTimer();
+      isRunning = false;
+      startInterview();
+    }
+
+    function clearAll() {
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+      }
+      stopTimer();
+      isRunning = false;
+      secondsElapsed = 0;
+      elapsedTime.textContent = "00:00";
+      interviewState.textContent = "대기";
+      questionText.textContent = "아직 시작 전입니다. 왼쪽에서 설정을 고른 뒤 시작 버튼을 눌러 주세요.";
+      answerBox.value = "";
+      feedbackArea.innerHTML = "아직 분석 전입니다.";
+      setStatus("초기화되었습니다.");
+    }
+
+    timeSelect.addEventListener("change", updateSelectedTimeText);
+    startInterviewBtn.addEventListener("click", startInterview);
+    endAnswerBtn.addEventListener("click", endAnswer);
+    nextQuestionBtn.addEventListener("click", nextQuestion);
+    clearBtn.addEventListener("click", clearAll);
+
+    updateSelectedTimeText();
+  </script>
+</body>
+</html>
